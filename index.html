@@ -1,144 +1,416 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FVB</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FVB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: rgba(14, 18, 28, 0.72);
+      --panel-strong: #121826;
+      --text: #f5f7fb;
+      --muted: #a7b0c0;
+      --line: rgba(255,255,255,0.08);
+      --accent: #7dd3fc;
+      --accent-2: #c084fc;
+      --shadow: 0 24px 80px rgba(0,0,0,0.45);
+      --radius: 24px;
+      --max: 1180px;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(192, 132, 252, 0.14), transparent 26%),
+        linear-gradient(180deg, #090d14 0%, #0b0f17 46%, #090d14 100%);
+      color: var(--text);
+    }
 
-<style>
+    a { color: inherit; }
 
-body{
-    margin:0;
-    font-family:"Inter",sans-serif;
-    background:#0f1115;
-    color:white;
-}
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
 
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 8%;
-    border-bottom:1px solid #222;
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 13, 20, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
 
-.logo{
-    font-size:28px;
-    font-weight:800;
-    letter-spacing:2px;
-}
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-nav a{
-    color:#bbb;
-    text-decoration:none;
-    margin-left:25px;
-}
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
 
-nav a:hover{
-    color:white;
-}
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.95), rgba(192, 132, 252, 0.95));
+      color: #08111e;
+      box-shadow: 0 10px 30px rgba(125, 211, 252, 0.18);
+    }
 
-.hero{
-    padding:120px 8%;
-    text-align:center;
-}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
 
-.hero h1{
-    font-size:60px;
-    margin-bottom:10px;
-}
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .2s ease, transform .2s ease;
+    }
 
-.hero p{
-    color:#aaa;
-    font-size:18px;
-}
+    nav a:hover { color: var(--text); }
 
-.projects{
-    padding:60px 8%;
-}
+    .hero {
+      padding: 26px 0 26px;
+    }
 
-.projects h2{
-    font-size:32px;
-    margin-bottom:30px;
-}
+    .hero-card {
+      position: relative;
+      min-height: min(78vh, 820px);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.08);
+      isolation: isolate;
+      background:
+        linear-gradient(135deg, rgba(10, 16, 26, 0.15), rgba(10, 16, 26, 0.7)),
+        url('https://fvbofficial.github.io/file_00000000082071f4a25ef92831726982.png') center/cover no-repeat;
+    }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:25px;
-}
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 18, 0.08) 0%, rgba(6, 10, 18, 0.25) 40%, rgba(6, 10, 18, 0.7) 72%, rgba(6, 10, 18, 0.86) 100%),
+        radial-gradient(circle at center, transparent 0 28%, rgba(0,0,0,0.18) 100%);
+      z-index: 0;
+    }
 
-.card{
-    background:#151821;
-    border-radius:14px;
-    padding:25px;
-    transition:0.2s;
-}
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      min-height: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(28px, 5vw, 72px);
+    }
 
-.card:hover{
-    transform:translateY(-5px);
-    background:#1c2030;
-}
+    .hero-copy {
+      width: min(620px, 100%);
+      text-align: right;
+    }
 
-.card h3{
-    margin-top:0;
-}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.88);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
 
-.card p{
-    color:#aaa;
-}
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.5);
+    }
 
-footer{
-    text-align:center;
-    padding:40px;
-    border-top:1px solid #222;
-    color:#777;
-}
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      font-weight: 800;
+      color: #fff;
+      mix-blend-mode: difference;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
 
-</style>
+    .hero p {
+      margin: 18px 0 0 auto;
+      max-width: 52ch;
+      color: rgba(245, 247, 251, 0.82);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8be6ff 0%, #c084fc 100%);
+      color: #08111e;
+      box-shadow: 0 14px 34px rgba(125, 211, 252, 0.18);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 34px 0 76px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(18,24,38,0.92), rgba(14,18,28,0.9));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.22);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+      min-height: 220px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.22);
+      background: linear-gradient(180deg, rgba(22,29,44,0.96), rgba(14,18,28,0.94));
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      color: rgba(167,176,192,0.85);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .footer-row a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-row a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-content { justify-content: center; }
+      .hero-copy { text-align: center; }
+      .hero p, .hero-actions { justify-content: center; margin-left: auto; margin-right: auto; }
+      .section-head { flex-direction: column; align-items: start; }
+      nav { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { height: 72px; }
+      .hero-card { min-height: 72vh; border-radius: 24px; }
+      .hero-copy { width: 100%; }
+      .hero h1 { font-size: clamp(2.8rem, 16vw, 4.6rem); }
+      .hero p { font-size: 1rem; }
+      .btn { width: 100%; }
+      .hero-actions { width: 100%; }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top" aria-label="FVB főoldal">FVB</a>
+      <nav aria-label="Fő navigáció">
+        <a href="#projektek">Projektek</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+        <a href="romajov.html">Project Romajov</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<div class="logo">FVB</div>
-</header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-card" aria-label="Kiemelt projekt: Project Romajov">
+        <div class="hero-content">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Kiemelt projekt</div>
+            <h1>Project Romajov</h1>
+            <p>
+              Egy új élőhely a cigányoknak!
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="romajov.html">Ugrás a projektoldalra</a>
+              <a class="btn btn-secondary" href="#projektek">További projektek</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="hero">
-<h1>FVB</h1>
-<p>Engineering projects and experiments built in Cered, Hungary.</p>
-</section>
+    <section class="section" id="projektek">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Projektek</h2>
+            <p>Az oldal most letisztultabb, modernebb és könnyebben olvasható. A kártyák rövidebb, rendezettebb magyar leírást kaptak.</p>
+          </div>
+        </div>
 
-<section class="projects">
+        <div class="grid">
+          <article class="card">
+            <div class="card-tag">01 · Védelem</div>
+            <h3>Robot C.I.G.Á.NY megállítása</h3>
+            <p>
+              Ez a projekt a Robot C.I.G.Á.NY megállítására fókuszál. A cél egy világos, összeszedett terv, amely a károkozás helyett a védekezésre épül.
+            </p>
+          </article>
 
-<h2>Projects</h2>
+          <article class="card">
+            <div class="card-tag">02 · Űrkoncept</div>
+            <h3>Project Romajov</h3>
+            <p>
+              Egy fiktív, Jupiter körüli hold koncepciója, saját világgal, saját hangulattal és egy külön projektoldallal.
+            </p>
+          </article>
 
-<div class="grid">
+          <article class="card">
+            <div class="card-tag">03 · Rakéta</div>
+            <h3>Scrap Rakéta V4</h3>
+            <p>
+              A Scrap Rakéta negyedik változata: a korábbi ötlet továbbfejlesztett, komolyabban felépített verziója.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div class="card">
-<h3>Robot C.I.G.Á.NY</h3>
-<p>Robot C.I.G.Á.NY is a dangerous, copper stealing robot that makes scrap rockets and shoots people. We are doing the best we can to stop it.</p>
-</div>
-
-<div class="card">
-<h3>Project Romajov</h3>
-<p>Romajov is a fictional moon, that might be real after sending 48 rockets to Jupiter at once on April 30th.</p>
-</div>
-
-<div class="card">
-<h3>Scrap Rakéta V4</h3>
-<p>The fourth version of the original Scrap Rakéta from Robot C.I.G.Á.NY.</p>
-</div>
-
-</div>
-
-</section>
-
-<footer>
-© 2026 FVB — Cered, Hungary
-</footer>
-
+  <footer id="kapcsolat">
+    <div class="wrap footer-row">
+      <div>© 2026 FVB — Cered, Magyarország</div>
+      <div>
+        <a href="mailto:hello@fvb.hu">Kapcsolat</a>
+        &nbsp;·&nbsp;
+        <a href="romajov.html">Project Romajov</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
