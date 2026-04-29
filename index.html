@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FVB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:"Inter",sans-serif;
+    background:#0f1115;
+    color:white;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+nav a{
+    color:#bbb;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+nav a:hover{
+    color:white;
+}
+
+.hero{
+    padding:120px 8%;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#aaa;
+    font-size:18px;
+}
+
+.projects{
+    padding:60px 8%;
+}
+
+.projects h2{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#151821;
+    border-radius:14px;
+    padding:25px;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:#1c2030;
+}
+
+.card h3{
+    margin-top:0;
+}
+
+.card p{
+    color:#aaa;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid #222;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">FVB</div>
+</header>
+
+<section class="hero">
+<h1>FVB</h1>
+<p>Engineering projects and experiments built in Cered, Hungary.</p>
+</section>
+
+<section class="projects">
+
+<h2>Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Robot C.I.G.Á.NY</h3>
+<p>Robot C.I.G.Á.NY is a dangerous, copper stealing robot that makes scrap rockets and shoots people. We are doing the best we can to stop it.</p>
+</div>
+
+<div class="card">
+<h3>Project Romajov</h3>
+<p>Romajov is a fictional moon, that might be real after sending 48 rockets to Jupiter at once on April 30th.</p>
+</div>
+
+<div class="card">
+<h3>Scrap Rakéta V4</h3>
+<p>The fourth version of the original Scrap Rakéta from Robot C.I.G.Á.NY.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 FVB — Cered, Hungary
+</footer>
+
+</body>
+</html>
