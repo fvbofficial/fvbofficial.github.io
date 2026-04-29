@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Romajov</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:"Inter",sans-serif;
+    background:#0b0f17;
+    color:white;
+}
+
+header{
+    padding:20px 8%;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+header img{
+    height:38px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(125,211,252,0.2);
+}
+
+header h1{
+    margin:0;
+    font-size:18px;
+    letter-spacing:1px;
+}
+
+a{
+    color:#9ad7ff;
+    text-decoration:none;
+}
+
+.hero{
+    padding:80px 8% 40px;
+}
+
+.hero h2{
+    font-size:52px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#b7c0d0;
+    max-width:900px;
+    line-height:1.7;
+    font-size:16px;
+}
+
+.section{
+    padding:40px 8% 80px;
+}
+
+.block{
+    display:flex;
+    gap:25px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+.text{
+    flex:1;
+    min-width:280px;
+}
+
+.media{
+    flex:1;
+    min-width:280px;
+}
+
+.media img{
+    width:100%;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.caption{
+    font-size:13px;
+    color:#8fa3b8;
+    margin-top:8px;
+    line-height:1.4;
+}
+
+.card{
+    background:#121826;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:20px;
+}
+
+.button{
+    display:inline-block;
+    padding:12px 18px;
+    background:linear-gradient(135deg,#7dd3fc,#c084fc);
+    color:black;
+    font-weight:700;
+    border-radius:999px;
+    margin-top:10px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#666;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" alt="FVB logo">
+<h1>Project Romajov</h1>
+<a href="index.html">Vissza</a>
+</header>
+
+<section class="hero">
+
+<h2>Project Romajov</h2>
+
+<p>
+A Project Romajov egy Jupiter körüli fiktív égitest-koncepció, amelyet az FVB 2026. április 30-án indít el. 48 rakéta egyszerre indul el, hogy 95 embert juttasson a Jupiter rendszerébe.
+</p>
+
+</section>
+
+<section class="section">
+
+<div class="block">
+
+<div class="text">
+<p>
+A 95 „roma” ember a Jupiter 95 holdját egyesíti egyetlen mesterségesen formált, 6790 km átmérőjű óriás holdtömeggé, amely a Romajov nevet kapja.
+</p>
+</div>
+
+<div class="media">
+<img src="https://fvbofficial.github.io/file_00000000082071f4a25ef92831726982.png" alt="Romajov Jupiter körül">
+<div class="caption">Romajov a Jupiter körül kering, a gázóriás erős gravitációs mezejében stabil pályán.</div>
+</div>
+
+</div>
+
+<div class="block">
+
+<div class="text">
+<p>
+A kezdeti számítások szerint sokan attól tartottak, hogy a Romajov instabil lesz és a Föld felé sodródik, mivel nagy mennyiségű vas szükséges a szerkezet fenntartásához.
+</p>
+</div>
+
+<div class="media">
+<img src="https://fvbofficial.github.io/file_00000000729c71f499b740219b724d20.png" alt="Romajov felszíne">
+<div class="caption">A Romajov felszíne kevert holdanyagból és újraformált kőzetstruktúrákból áll.</div>
+</div>
+
+</div>
+
+<div class="block">
+
+<div class="text">
+<p>
+A későbbi elemzések kimutatták, hogy a Romajov összetételében kb. 10% vas található, ami elegendő a stabil működéshez, így a Földdel való ütközés lehetősége gyakorlatilag kizárt.
+</p>
+</div>
+
+<div class="media">
+<img src="https://fvbofficial.github.io/file_00000000bcf871f4b3995b1af632a468.png" alt="Romajov mérete">
+<div class="caption">A Romajov mérete összehasonlítva a Földdel: jelentősen nagyobb, több hold egyesítéséből létrejött struktúra.</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+<div class="card">
+<h3>Adatok letöltése</h3>
+<p>Projektadatok CSV formátumban.</p>
+
+<a class="button" download="romajov_adatok.csv" href="data:text/csv;charset=utf-8,Param%C3%A9ter,%C3%89rt%C3%A9k%0ANap%2FIndul%C3%A1s,2026-04-30%0ARak%C3%A9t%C3%A1k%20sz%C3%A1ma,48%0AEmberek%20sz%C3%A1ma,95%0AM%C3%A9ret,6790km%0AVas%20tartalom,10%25">
+Letöltés
+</a>
+</div>
+</section>
+
+<footer>
+© 2026 Project Romajov — FVB
+</footer>
+
+</body>
+</html>
