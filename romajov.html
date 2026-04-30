@@ -8,114 +8,264 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
 <style>
-body{
-    margin:0;
-    font-family:"Inter",sans-serif;
-    background:#0b0f17;
-    color:white;
+:root {
+    --bg:        #080c14;
+    --surface:   #0e1520;
+    --surface2:  #141d2b;
+    --border:    rgba(125,211,252,0.10);
+    --accent1:   #7dd3fc;
+    --accent2:   #c084fc;
+    --text:      #e2eaf4;
+    --muted:     #6b7f96;
+    --caption:   #8fa3b8;
 }
 
-header{
-    padding:20px 8%;
-    border-bottom:1px solid rgba(255,255,255,0.08);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    background-image:
+        radial-gradient(ellipse 120% 60% at 60% -10%, rgba(125,211,252,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 10% 80%, rgba(192,132,252,0.05) 0%, transparent 60%);
 }
 
-header img{
-    height:38px;
-    border-radius:10px;
-    box-shadow:0 0 20px rgba(125,211,252,0.2);
+header {
+    padding: 18px 8%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header h1{
-    margin:0;
-    font-size:18px;
-    letter-spacing:1px;
+header img {
+    height: 38px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(125,211,252,0.25);
 }
 
-a{
-    color:#9ad7ff;
-    text-decoration:none;
+header h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    opacity: 0.85;
 }
 
-.hero{
-    padding:80px 8% 40px;
+a {
+    color: var(--accent1);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid rgba(125,211,252,0.25);
+    border-radius: 999px;
+    transition: background 0.2s, border-color 0.2s;
+}
+a:hover {
+    background: rgba(125,211,252,0.08);
+    border-color: rgba(125,211,252,0.5);
 }
 
-.hero h2{
-    font-size:52px;
-    margin-bottom:10px;
+.hero {
+    padding: 90px 8% 50px;
+    position: relative;
 }
 
-.hero p{
-    color:#b7c0d0;
-    max-width:900px;
-    line-height:1.7;
-    font-size:16px;
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(125,211,252,0.04) 0%, transparent 70%);
 }
 
-.section{
-    padding:40px 8% 80px;
+.hero h2 {
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 800;
+    margin: 0 0 18px;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #e2eaf4 30%, var(--accent1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
 }
 
-.block{
-    display:flex;
-    gap:25px;
-    align-items:flex-start;
-    flex-wrap:wrap;
-    margin-bottom:35px;
+.hero p {
+    color: var(--caption);
+    max-width: 760px;
+    line-height: 1.8;
+    font-size: 16px;
+    font-weight: 300;
+    border-left: 2px solid rgba(125,211,252,0.3);
+    padding-left: 20px;
+    margin: 0;
 }
 
-.text{
-    flex:1;
-    min-width:280px;
+/* ── LORE SECTION ───────────────────────────────────────── */
+.lore-section {
+    padding: 20px 8% 60px;
 }
 
-.media{
-    flex:1;
-    min-width:280px;
+.lore-section > h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin: 0 0 24px;
 }
 
-.media img{
-    width:100%;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,0.08);
+.lore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
 }
 
-.caption{
-    font-size:13px;
-    color:#8fa3b8;
-    margin-top:8px;
-    line-height:1.4;
+.lore-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--caption);
 }
 
-.card{
-    background:#121826;
-    padding:25px;
-    border-radius:18px;
-    margin-bottom:20px;
+/* ── DATA + IMAGE SECTION ───────────────────────────────── */
+.section {
+    padding: 20px 8% 80px;
 }
 
-.button{
-    display:inline-block;
-    padding:12px 18px;
-    background:linear-gradient(135deg,#7dd3fc,#c084fc);
-    color:black;
-    font-weight:700;
-    border-radius:999px;
-    margin-top:10px;
+.section > h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin: 0 0 24px;
 }
 
-footer{
-    text-align:center;
-    padding:40px;
-    color:#666;
-    border-top:1px solid rgba(255,255,255,0.08);
+.block {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: border-color 0.25s;
+}
+.block:hover {
+    border-color: rgba(125,211,252,0.22);
 }
 
+.text {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    align-items: center;
+}
+
+.text p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--caption);
+}
+
+.media {
+    flex: 1;
+    min-width: 260px;
+}
+
+.media img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: block;
+}
+
+.caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.card {
+    background: var(--surface2);
+    padding: 32px 36px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    max-width: 480px;
+}
+
+.card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.button {
+    display: inline-block;
+    padding: 11px 22px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #080c14;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 999px;
+    margin-top: 0;
+    letter-spacing: 0.3px;
+    border: none;
+    transition: opacity 0.2s, transform 0.15s;
+}
+.button:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border-color: transparent;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 640px) {
+    header { padding: 14px 5%; }
+    .hero   { padding: 60px 5% 40px; }
+    .lore-section, .section { padding: 10px 5% 60px; }
+    .block  { gap: 24px; padding: 22px; }
+}
 </style>
 
 </head>
@@ -138,13 +288,39 @@ A Project Romajov egy Jupiter körüli fiktív égitest-koncepció, amelyet az F
 
 </section>
 
+<!-- LORE: mission narrative, no images -->
+<section class="lore-section">
+
+<h3>Küldetés háttér</h3>
+
+<div class="lore-grid">
+
+<div class="lore-card">
+A 95 „roma" ember a Jupiter 95 holdját egyesíti egyetlen mesterségesen formált, 6790 km átmérőjű óriás holdtömeggé, amely a Romajov nevet kapja.
+</div>
+
+<div class="lore-card">
+A kezdeti számítások szerint sokan attól tartottak, hogy a Romajov instabil lesz és a Föld felé sodródik, mivel nagy mennyiségű vas szükséges a szerkezet fenntartásához.
+</div>
+
+<div class="lore-card">
+A későbbi elemzések kimutatták, hogy a Romajov összetételében kb. 10% vas található, ami elegendő a stabil működéshez, így a Földdel való ütközés lehetősége gyakorlatilag kizárt.
+</div>
+
+</div>
+
+</section>
+
+<!-- DATA: each image paired with text that describes what it shows -->
 <section class="section">
+
+<h3>Fizikai adatok</h3>
 
 <div class="block">
 
 <div class="text">
 <p>
-A 95 „roma” ember a Jupiter 95 holdját egyesíti egyetlen mesterségesen formált, 6790 km átmérőjű óriás holdtömeggé, amely a Romajov nevet kapja.
+A Romajov Jupiter körüli pályájának tömegközpontos átlaga ~1&nbsp;097&nbsp;000 km — ez a Föld–Hold távolság 2,86-szorosa. Keringési ideje Kepler 3. törvénye alapján ~7,4 földi nap, szemben a mi Holdunk 27,3 napos periódusával. A stabil pályát a Jupiter erős gravitációs mezeje biztosítja.
 </p>
 </div>
 
@@ -159,7 +335,7 @@ A 95 „roma” ember a Jupiter 95 holdját egyesíti egyetlen mesterségesen fo
 
 <div class="text">
 <p>
-A kezdeti számítások szerint sokan attól tartottak, hogy a Romajov instabil lesz és a Föld felé sodródik, mivel nagy mennyiségű vas szükséges a szerkezet fenntartásához.
+A Romajov felszíne foltos szürkésbarna: sárga-narancssárga vulkáni foltok (Io anyaga), fehér-kék jégmezők (Europa, Callisto) és sötét, kráterezett területek váltakoznak rajta. Átlagos felszíni hőmérséklet −150 °C; a belseje ennél melegebb, radiogén és árapály-fűtés miatt. Vékony légköre SO₂-t, O₂-t, H₂O-gőzt és nátrium-nyomokat tartalmaz.
 </p>
 </div>
 
@@ -174,7 +350,7 @@ A kezdeti számítások szerint sokan attól tartottak, hogy a Romajov instabil 
 
 <div class="text">
 <p>
-A későbbi elemzések kimutatták, hogy a Romajov összetételében kb. 10% vas található, ami elegendő a stabil működéshez, így a Földdel való ütközés lehetősége gyakorlatilag kizárt.
+A Romajov átmérője ~6&nbsp;790 km — a Föld átmérőjének 53%-a, méretben a Marshoz hasonló. Tömege 3,93 × 10²³ kg (a Föld tömegének ~6,6%-a), átlagos sűrűsége ~2&nbsp;400 kg/m³. Felszíni gravitációja ~2,28 m/s² (0,23 G): egy 80 kg-os személy mindössze ~18 kg-ot nyomna rajta.
 </p>
 </div>
 
