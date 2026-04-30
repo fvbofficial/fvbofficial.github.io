@@ -251,6 +251,140 @@ a:hover {
     border-color: transparent;
 }
 
+/* ── BIOME SECTION ──────────────────────────────────────── */
+.biome-section {
+    padding: 20px 8% 80px;
+}
+
+.biome-section > h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fb923c;
+    margin: 0 0 10px;
+}
+
+.biome-intro {
+    color: var(--caption);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 820px;
+    margin: 0 0 32px;
+    font-weight: 300;
+}
+
+.biome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.biome-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    border-left: 3px solid transparent;
+}
+
+.biome-card.volcanic   { border-left-color: #ef4444; }
+.biome-card.sulfur     { border-left-color: #eab308; }
+.biome-card.ice        { border-left-color: #bae6fd; }
+.biome-card.crater     { border-left-color: #78716c; }
+.biome-card.cryovol    { border-left-color: #34d399; }
+.biome-card.grooved    { border-left-color: #a78bfa; }
+.biome-card.chaos      { border-left-color: #f97316; }
+
+.biome-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.biome-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.biome-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.biome-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.biome-hab {
+    font-size: 13px;
+}
+
+.biome-body {
+    font-size: 13px;
+    color: var(--caption);
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* biome summary table */
+.biome-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.biome-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.biome-table td {
+    padding: 10px 12px;
+    color: var(--caption);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+}
+
+.biome-table tr:last-child td { border-bottom: none; }
+
+.biome-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 32px;
+}
+
+.biome-table-wrap > p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+    padding: 18px 20px 0;
+}
+
 footer {
     text-align: center;
     padding: 40px;
@@ -359,6 +493,114 @@ A Romajov átmérője ~6&nbsp;790 km — a Föld átmérőjének 53%-a, méretbe
 <div class="caption">A Romajov mérete összehasonlítva a Földdel: jelentősen nagyobb, több hold egyesítéséből létrejött struktúra.</div>
 </div>
 
+</div>
+
+</section>
+
+<!-- BIOME SECTION -->
+<section class="biome-section">
+
+<h3>Felszíni biómok</h3>
+
+<p class="biome-intro">
+A Romajov felszíne korántsem egységes. Mivel eltérő összetételű holdakból olvadt össze, és a Jupiter árapályereje irányított — legerősebb a Jupiterrel szembenéző féltekén —, valódi, bolygószerű biomázónák alakulnak ki. Az árapályfűtés hőgradienst teremt az egész égitest mentén: az egyik oldal vulkáni és geológiailag aktív, a másik fagyott és halott.
+</p>
+
+<div class="biome-grid">
+
+<div class="biome-card volcanic">
+<div class="biome-header">
+    <span class="biome-name">🌋 Vulkáni Öv</span>
+    <div class="biome-meta"><span class="biome-pct">~18%</span><span class="biome-hab">❌</span></div>
+</div>
+<p class="biome-body">
+A leglátványosabb zóna a Jupiterrel szembenéző félgömbön. Az árapályerők itt feszítik legerősebben a kérget — Io öröksége dominál. Folyamatos kitörési oszlopok, lávató-hálózatok, kén- és SO₂-gejzírek. A fúvókák közelében +500–1000 °C, a köztük lévő területeken −100 °C — az ellentét brutális. A felszínen lakhatatlan, de lávaalagutakban menedéket lehet találni.
+</p>
+</div>
+
+<div class="biome-card sulfur">
+<div class="biome-header">
+    <span class="biome-name">🟡 Kénszikek</span>
+    <div class="biome-meta"><span class="biome-pct">~12%</span><span class="biome-hab">❌</span></div>
+</div>
+<p class="biome-body">
+A vulkáni övet körülvevő átmeneti zóna. Keménnyé fagyott kén- és SO₂-síkságok sárga, narancs, piros és fehér változatokban a kénallotróp-típustól függően. Időnként alvó vulkáni kúpok és fumarolák. Kémiailag ellenséges, közepes sugárzás — teljes felszereléssel kockázatos, anélkül halálos.
+</p>
+</div>
+
+<div class="biome-card ice">
+<div class="biome-header">
+    <span class="biome-name">🧊 Nagy Jégtáblák</span>
+    <div class="biome-meta"><span class="biome-pct">~22%</span><span class="biome-hab">⚠️</span></div>
+</div>
+<p class="biome-body">
+A sarki területek régi és fagyott tájak, ahol Europa és Ganymede jeges anyaga dominál. Vízjég, CO₂-jég és nitrogénzúzmara egyengetett síkságai, fehér-halvány kék szín, erősen repedezett felszín. A leghidegebb zóna: −180–190 °C. A sugárzás a fő veszély — helyi vulkáni mágneses anomália nincs.
+</p>
+</div>
+
+<div class="biome-card crater">
+<div class="biome-header">
+    <span class="biome-name">🌑 Ősi Krátervidék</span>
+    <div class="biome-meta"><span class="biome-pct">~20%</span><span class="biome-hab">✅</span></div>
+</div>
+<p class="biome-body">
+A Jupiter felé nem néző oldal a legrégebbi és geológiailag leghalottabb terület — Callisto erősen kráterezett felszíne az alap. Sötét szürke-barna kőzet milliárd évnyi becsapódás nyomaival, alig van légkör. Stabil −150–165 °C. A kráterekben ősi jégkészletek. A legjobb telephelyszín: stabil, csendes, a jéggel pedig vízforráshoz is hozzáférni.
+</p>
+</div>
+
+<div class="biome-card cryovol">
+<div class="biome-header">
+    <span class="biome-name">🌊 Kriovulkáni Lapályok</span>
+    <div class="biome-meta"><span class="biome-pct">~13%</span><span class="biome-hab">⚠️</span></div>
+</div>
+<p class="biome-body">
+A mérsékelt árapályfűtésű közepes szélességeken az árapályerő nem elegendő szilikátos vulkanizmushoz, de jégrepedeseken át folyékony vizet tud felszínre nyomni — Europa kriovulkanizmusa dominál. Kráternélküli, fiatal jégfelszín barnás-vöröses sócsíkokkal. Az altalaj-óceán itt a legközelebb a felszínhez. Talán az élet és a fúrással elérhető folyékony víz zónája.
+</p>
+</div>
+
+<div class="biome-card grooved">
+<div class="biome-header">
+    <span class="biome-name">🪨 Barázdált Kőzet-Jégterep</span>
+    <div class="biome-meta"><span class="biome-pct">~10%</span><span class="biome-hab">✅</span></div>
+</div>
+<p class="biome-body">
+Ganymede-szerű kevert terep a szélsőségek között. Párhuzamos gerincek és barázdák ráncos bőrre emlékeztető mintázatban, szürke-fehér-barna szín. Mérsékelt geológiai stabilitás, részleges mágneses védelem. A legjobban lakható felszíni zóna — stabil talaj, elégséges sugárzásvédelem, közel vízjég, és a vulkáni övtől elég messze a levegő is tisztább.
+</p>
+</div>
+
+<div class="biome-card chaos">
+<div class="biome-header">
+    <span class="biome-name">🌫️ Átmeneti Káoszszegélyek</span>
+    <div class="biome-meta"><span class="biome-pct">~5%</span><span class="biome-hab">❌</span></div>
+</div>
+<p class="biome-body">
+A biómok határán a geológia megőrül. Jégmező lávamezővel találkozik → gőzelvezető és vegyes terep. Kénlapályok altalaj-óceán felett → instabil talaj. Kiszámíthatatlan és veszélyes — de vizuálisan az egész hold legidegenebb látványát nyújtja.
+</p>
+</div>
+
+</div>
+
+<div class="biome-table-wrap">
+<p>Összefoglaló táblázat</p>
+<table class="biome-table">
+<thead>
+<tr>
+    <th>Bióm</th>
+    <th>Fedettség</th>
+    <th>Félgömb</th>
+    <th>Lakhatóság</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Vulkáni Öv</td><td>18%</td><td>Sub-Joviális (Jupiter felé néző)</td><td>❌ Halálos</td></tr>
+<tr><td>Kénszikek</td><td>12%</td><td>Sub-Joviális perem</td><td>❌ Nagyon ellenséges</td></tr>
+<tr><td>Nagy Jégtáblák</td><td>22%</td><td>Sarki területek</td><td>⚠️ Sugárzásveszély</td></tr>
+<tr><td>Ősi Krátervidék</td><td>20%</td><td>Anti-Joviális (Jupiter felé nem néző)</td><td>✅ Legjobb telephelyszín</td></tr>
+<tr><td>Kriovulkáni Lapályok</td><td>13%</td><td>Közepes szélességek</td><td>⚠️ Instabil talaj</td></tr>
+<tr><td>Barázdált Kőzet-Jégterep</td><td>10%</td><td>Közepes szélességek</td><td>✅ Legjobban lakható felszín</td></tr>
+<tr><td>Átmeneti Káoszszegélyek</td><td>5%</td><td>Biómok határán</td><td>❌ Kiszámíthatatlan</td></tr>
+</tbody>
+</table>
 </div>
 
 </section>
